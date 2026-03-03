@@ -727,7 +727,7 @@ export async function getMaterialsKnowledgeBase(): Promise<string> {
   const materials = await getMaterials();
 
   const knowledgeEntries = materials.map((m) => {
-    const features = [];
+    const features: string[] = [];
     if (m.stainResistant) features.push('stain resistant');
     if (m.scratchResistant) features.push('scratch resistant');
     if (m.indoorOnly === false) features.push('suitable for outdoor');
@@ -791,7 +791,7 @@ export function getRecommendations(
 
     // Check brand preference
     if (questionnaireData.brandPreferences && questionnaireData.brandPreferences.length > 0) {
-      if (questionnaireData.brandPreferences.includes(material.brand)) {
+      if ((questionnaireData.brandPreferences as string[]).includes(material.brand)) {
         score += 15;
         reasons.push(`${material.brand} brand as preferred`);
       }

@@ -1,0 +1,76 @@
+// Reconstructed Prisma schema for Maharaja Marble & Granites
+// Configured for PostgreSQL as required for cloud deployment
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Material {
+  id                            String   @id @default(uuid())
+  name                          String
+  type                          String
+  brand                         String
+  colorTone                     String
+  primaryColors                 String   // JSON string
+  texture                       String
+  pattern                       String
+  thickness                     String   // JSON string of numbers
+  priceMin                      Float
+  priceMax                      Float
+  priceCurrency                 String
+  priceUnit                     String
+  porosity                      String
+  hardness                      Int
+  heatResistance                Int
+  stainResistant                Boolean
+  scratchResistant              Boolean
+  suitableFor                   String   // JSON string of strings
+  indoorOnly                    Boolean
+  recommendedForLightBacksplash Boolean
+  inStock                       Boolean
+  stockQuantity                 Int
+  leadTime                      Int
+  slabLength                    Float
+  slabWidth                     Float
+  origin                        String?
+  description                   String
+  recommendedCombos             String   // JSON string of strings
+  imageUrl                      String?
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+}
+
+model Lead {
+  id                   String   @id @default(uuid())
+  name                 String?
+  phone                String?
+  email                String?
+  questionnaireData    String   @db.Text // JSON string
+  moneyScore           Int
+  authorityScore       Int
+  needScore            Int
+  totalScore           Int
+  classification       String
+  buyerType            String
+  urgency              String
+  status               String   @default("new")
+  recommendedMaterials String   @db.Text // JSON string of IDs
+  notes                String?  @db.Text
+  source               String   @default("questionnaire")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model ChatMessage {
+  id                 String   @id @default(uuid())
+  sessionId          String
+  role               String
+  content            String   @db.Text
+  materialsMentioned String?  @db.Text // JSON string of IDs
+  createdAt          DateTime @default(now())
+}
