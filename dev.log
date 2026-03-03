@@ -1,6 +1,6 @@
-▲ Next.js 16.1.3 (Turbopack)
+▲ Next.js 16.1.6 (Turbopack)
 - Local:         http://localhost:3000
-- Network:       http://21.0.18.96:3000
+- Network:       http://192.168.0.2:3000
 - Environments: .env
 
 ✓ Starting...
@@ -9,17 +9,12 @@ This information is used to shape Next.js' roadmap and prioritize features.
 You can learn more, including how to opt-out if you'd not like to participate in this anonymous program, by visiting the following URL:
 https://nextjs.org/telemetry
 
-✓ Ready in 530ms
+✓ Ready in 1190ms
 ○ Compiling / ...
- GET / 200 in 3.6s (compile: 3.4s, render: 175ms)
- GET / 200 in 51ms (compile: 3ms, render: 48ms)
- GET / 200 in 2.5s (compile: 2.2s, render: 277ms)
- GET / 200 in 46ms (compile: 4ms, render: 42ms)
- GET / 200 in 44ms (compile: 5ms, render: 39ms)
-✓ Compiled in 242ms
- GET / 200 in 109ms (compile: 27ms, render: 81ms)
- GET / 200 in 16ms (compile: 3ms, render: 13ms)
-✓ Compiled in 281ms
-✓ Compiled in 240ms
- GET / 200 in 41ms (compile: 26ms, render: 16ms)
-✓ Compiled in 202ms
+ GET / 200 in 7.6s (compile: 7.0s, render: 591ms)
+ GET /logo-full.png 404 in 1060ms (compile: 842ms, render: 218ms)
+⨯ The requested resource isn't a valid image for /logo-full.png received null
+ GET / 200 in 113ms (compile: 8ms, render: 105ms)
+ GET /logo-full.png 404 in 64ms (compile: 10ms, render: 54ms)
+⨯ The requested resource isn't a valid image for /logo-full.png received null
+\xaf The requested resource isn't a valid image for /logo-full.png received null
